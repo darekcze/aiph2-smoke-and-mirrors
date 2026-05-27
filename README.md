@@ -11,6 +11,24 @@ python3 -m http.server 3138
 
 URL: `http://127.0.0.1:3138/`
 
+## Live deploy
+
+Repo jest przygotowane do prostego deployu statycznego.
+
+### Vercel
+
+1. Zaloguj się do `vercel.com`.
+2. Wybierz `Add New...` -> `Project`.
+3. Importuj repo `darekcze/aiph2-smoke-and-mirrors`.
+4. Zostaw domyślne ustawienia i kliknij `Deploy`.
+
+### Netlify
+
+1. Zaloguj się do `app.netlify.com`.
+2. Wybierz `Add new project` -> `Import an existing project`.
+3. Podłącz GitHub i wybierz repo `darekcze/aiph2-smoke-and-mirrors`.
+4. Zostaw domyślne ustawienia i kliknij `Deploy site`.
+
 ## Sygnał testowy
 
 Główny sygnał: sprzedawca wybiera `Zrobię to` po otwarciu wyjaśnienia.

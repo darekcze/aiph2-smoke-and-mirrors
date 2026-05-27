@@ -1,8 +1,8 @@
-# Smoke & Mirrors Prototype
+# Prototyp Smoke & Mirrors
 
-Prototype: Seller Growth Studio - Weekly Listing Action Card
+Prototyp: Studio Wzrostu Sprzedawcy - Tygodniowa karta działań dla listingów
 
-Open locally:
+Uruchom lokalnie:
 
 ```bash
 cd /Users/dar/.openclaw/workspace/aiph2/questlog/prototypes/smoke-and-mirrors
@@ -11,19 +11,18 @@ python3 -m http.server 3138
 
 URL: `http://127.0.0.1:3138/`
 
-## Test Signal
+## Sygnał testowy
 
-Primary signal: seller selects `Zrobię to` after opening the explanation.
+Główny sygnał: sprzedawca wybiera `Zrobię to` po otwarciu wyjaśnienia.
 
-Success threshold:
+Próg sukcesu:
 
-- 4/5 understand what action is recommended without explanation.
-- 3/5 select `Zrobię to`.
-- 2/5 say they would pay for recurring Seller Growth Studio or accept visibility/success-based fee.
+- 4/5 rozumie, jakie działanie jest rekomendowane, bez dodatkowego wyjaśnienia.
+- 3/5 wybiera `Zrobię to`.
+- 2/5 deklaruje, że zapłaciłoby za cykliczne Studio Wzrostu Sprzedawcy albo zaakceptowałoby model oparty na widoczności lub wyniku.
 
-Failure threshold:
+Próg porażki:
 
-- Fewer than 3/5 understand the action.
-- Fewer than 2/5 select `Zrobię to`.
-- Main objection is distrust of benchmark or unclear peer group.
-
+- Mniej niż 3/5 rozumie rekomendowane działanie.
+- Mniej niż 2/5 wybiera `Zrobię to`.
+- Główny zarzut to brak zaufania do benchmarku albo niejasna grupa porównawcza.

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seller Growth Studio</title>
+    <style>
+      :root {
+        --ink: #17211b;
+        --muted: #66736c;
+        --line: #d8ded9;
+        --panel: #ffffff;
+        --wash: #f5f7f4;
+        --mint: #d8efe4;
+        --mint-strong: #107a55;
+        --amber: #f4d484;
+        --blue: #c9ddf5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: var(--wash);
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .shell {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr);
+      }
+
+      aside {
+        border-right: 1px solid var(--line);
+        background: #111a15;
+        color: #eef6f0;
+        padding: 24px 18px;
+      }
+
+      .brand {
+        font-size: 18px;
+        font-weight: 750;
+        margin-bottom: 28px;
+      }
+
+      nav {
+        display: grid;
+        gap: 6px;
+      }
+
+      nav span {
+        color: #aebcb4;
+        padding: 10px 12px;
+      }
+
+      nav .active {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
+      }
+
+      main {
+        padding: 28px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        align-items: flex-start;
+        margin-bottom: 28px;
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: 28px;
+        letter-spacing: 0;
+      }
+
+      .sub {
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .metric-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(150px, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .metric {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 22px;
+        margin-top: 4px;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.7fr);
+        gap: 18px;
+        align-items: start;
+      }
+
+      .card,
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      .card {
+        overflow: hidden;
+      }
+
+      .card-header {
+        padding: 18px;
+        background: linear-gradient(0deg, var(--mint), #eef8f3);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 750;
+        color: var(--mint-strong);
+        text-transform: uppercase;
+        margin: 0 0 8px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: 0;
+      }
+
+      .card-body {
+        padding: 18px;
+        display: grid;
+        gap: 16px;
+      }
+
+      .action {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px;
+      }
+
+      .action h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+
+      .benchmark {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .chip {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        background: #fbfcfb;
+      }
+
+      .chip span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .chip strong {
+        display: block;
+        margin-top: 4px;
+        font-size: 18px;
+      }
+
+      .confidence {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #4d5b53;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--mint-strong);
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .buttons button,
+      .why {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        min-height: 42px;
+        cursor: pointer;
+      }
+
+      .buttons button.selected {
+        border-color: var(--mint-strong);
+        background: var(--mint);
+        color: #0d5d42;
+        font-weight: 700;
+      }
+
+      .why {
+        width: 100%;
+        text-align: left;
+        padding: 12px;
+      }
+
+      .explain {
+        display: none;
+        border-left: 4px solid var(--blue);
+        padding: 10px 12px;
+        background: #f7fbff;
+        color: #3c4c43;
+      }
+
+      .explain.open {
+        display: block;
+      }
+
+      .panel {
+        padding: 18px;
+      }
+
+      .panel h3 {
+        margin: 0 0 12px;
+      }
+
+      .panel ul {
+        margin: 0;
+        padding-left: 18px;
+        color: #46544c;
+      }
+
+      .panel li + li {
+        margin-top: 8px;
+      }
+
+      .status {
+        margin-top: 14px;
+        padding: 12px;
+        border-radius: 8px;
+        background: #fff8e2;
+        border: 1px solid var(--amber);
+      }
+
+      @media (max-width: 900px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+
+        aside {
+          display: none;
+        }
+
+        main {
+          padding: 18px;
+        }
+
+        .topbar,
+        .layout {
+          display: block;
+        }
+
+        .metric-row,
+        .benchmark,
+        .buttons {
+          grid-template-columns: 1fr;
+        }
+
+        .panel {
+          margin-top: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside>
+        <div class="brand">FashionHero</div>
+        <nav>
+          <span>Sprzedaż</span>
+          <span class="active">Seller Growth Studio</span>
+          <span>Listingi</span>
+          <span>Kampanie</span>
+          <span>Support</span>
+        </nav>
+      </aside>
+      <main>
+        <section class="topbar">
+          <div>
+            <h1>Seller Growth Studio</h1>
+            <p class="sub">Cotygodniowa rekomendacja dla Dorota Atelier</p>
+          </div>
+          <p class="sub">Tydzień 21 · segment Quality Growth</p>
+        </section>
+
+        <section class="metric-row" aria-label="Seller metrics">
+          <div class="metric">
+            <span>GMV 30 dni</span>
+            <strong>82 400 PLN</strong>
+          </div>
+          <div class="metric">
+            <span>Zwroty</span>
+            <strong>31%</strong>
+          </div>
+          <div class="metric">
+            <span>Pytania/support</span>
+            <strong>48</strong>
+          </div>
+        </section>
+
+        <section class="layout">
+          <article class="card">
+            <div class="card-header">
+              <p class="eyebrow">Weekly Listing Action Card</p>
+              <h2>Uzupełnij materiał i wymiary w 12 listingach</h2>
+            </div>
+            <div class="card-body">
+              <div class="action">
+                <h3>Dlaczego ten action?</h3>
+                <p>
+                  Podobni sellerzy z kompletnymi atrybutami mają mniej pytań przed zakupem i stabilniejszą konwersję.
+                  Ten tydzień ma największy wpływ na sukienki i marynarki z wysokim ruchem.
+                </p>
+              </div>
+
+              <div class="benchmark">
+                <div class="chip">
+                  <span>Peer benchmark</span>
+                  <strong>-18% pytań</strong>
+                </div>
+                <div class="chip">
+                  <span>Szacowany wpływ</span>
+                  <strong>+4 800 PLN</strong>
+                </div>
+                <div class="chip">
+                  <span>Confidence</span>
+                  <strong>High</strong>
+                </div>
+              </div>
+
+              <div class="confidence"><span class="dot"></span> Porównanie: 42 podobne sklepy, segment Quality Growth.</div>
+
+              <button class="why" id="why" type="button">Dlaczego ta rekomendacja?</button>
+              <div class="explain" id="explain">
+                Rekomendacja łączy ruch na listingach, brakujące atrybuty, historię pytań supportowych i wyniki sklepów o podobnym koszyku.
+                Nie oceniamy rentowności sklepu; wskazujemy najtańszy action z potencjałem wzrostu.
+              </div>
+
+              <div class="buttons">
+                <button id="accept" type="button">Zrobię to</button>
+                <button id="reject" type="button">Nie ufam</button>
+              </div>
+            </div>
+          </article>
+
+          <aside class="panel">
+            <h3>Sygnał testowy</h3>
+            <ul>
+              <li>Seller rozumie action bez tłumaczenia.</li>
+              <li>Seller otwiera wyjaśnienie benchmarku.</li>
+              <li>Seller wybiera "Zrobię to".</li>
+            </ul>
+            <div class="status" id="status">Brak odpowiedzi testera.</div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const explain = document.querySelector("#explain");
+      const status = document.querySelector("#status");
+      const accept = document.querySelector("#accept");
+      const reject = document.querySelector("#reject");
+
+      document.querySelector("#why").addEventListener("click", () => {
+        explain.classList.toggle("open");
+      });
+
+      function select(button, message) {
+        accept.classList.remove("selected");
+        reject.classList.remove("selected");
+        button.classList.add("selected");
+        status.textContent = message;
+      }
+
+      accept.addEventListener("click", () => select(accept, "Tester deklaruje wykonanie action w tym tygodniu."));
+      reject.addEventListener("click", () => select(reject, "Tester nie ufa rekomendacji. Trzeba poprawić wyjaśnienie benchmarku."));
+    </script>
+  </body>
+</html>
+

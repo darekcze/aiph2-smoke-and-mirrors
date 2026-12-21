@@ -18,11 +18,15 @@ W katalogu głównym klonu utwórz środowisko Python 3.10 lub nowszego i przygo
 python3 -m venv .venv-ci
 .venv-ci/bin/python -m pip install --only-binary=:all: --require-hashes -r scripts/ci/requirements.lock
 .venv-ci/bin/python -m playwright install chromium
-git config --local core.hooksPath .githooks
 ```
 
-Na Windows w Git Bash użyj `.venv-ci/Scripts/python.exe`. Gdy klon ma własny
-menedżer hooków, dodaj do jego pre-commit wywołanie `.githooks/pre-commit`.
+Zastosuj `git config --local core.hooksPath .githooks` tylko wtedy, gdy
+`git config --get core.hooksPath` nie wskazuje ścieżki, a w katalogu z
+`git rev-parse --git-path hooks` nie działa żaden hook. Jeśli działa własny
+hook lub menedżer hooków, dodaj wywołanie `.githooks/pre-commit` po jego
+dotychczasowych sprawdzeniach.
+
+Na Windows w Git Bash użyj `.venv-ci/Scripts/python.exe`.
 Z lokalnym Chromium można użyć zmiennej `SMOKE_CHROMIUM` z bezwzględną ścieżką do
 programu. Zwykły commit testuje zawartość indeksu na widoku desktopowym i mobilnym.
 Test można też uruchomić bezpośrednio przez `.venv-ci/bin/python scripts/ci/smoke.py`.

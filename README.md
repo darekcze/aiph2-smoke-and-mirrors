@@ -2,14 +2,13 @@
 
 Prototyp: Studio Wzrostu Sprzedawcy - Tygodniowa karta działań dla listingów
 
-Uruchom lokalnie:
+Uruchom w katalogu głównym klonu.
 
 ```bash
-cd /Users/dar/.openclaw/workspace/aiph2/questlog/prototypes/smoke-and-mirrors
-python3 -m http.server 3138
+python3 -m http.server --bind 127.0.0.1 3138
 ```
 
-URL: `http://127.0.0.1:3138/`
+Otwórz `http://127.0.0.1:3138/`.
 
 ## Testy przed commitem
 
